@@ -11,11 +11,13 @@ namespace fs = std::filesystem;
 
 namespace lzw {
 
+// Le os argumentos da chamada e verifica a forma. Retorna as opções de execução.
 Options parseArgs(int argc, char* argv[]) {
     const char* usage = "uso: ./lzw_tool [--debug] <--com|--desc> <arquivo_entrada> <arquivo_saida>";
+    
     Options o;
     int i = 1;
-    if (i < argc && std::string(argv[i]) == "--debug") {
+    if (i < argc && std::string(argv[i]) == "--debug") { //verifica se há argmento debug
         o.debug = true;
         ++i;
     }
@@ -26,9 +28,11 @@ Options parseArgs(int argc, char* argv[]) {
     else throw Error(usage);
     o.input = argv[i + 1];
     o.output = argv[i + 2];
+
     return o;
 }
 
+// Executa a compressão ou descompressão segundo as opções.
 void execute(const Options& o) {
     std::error_code ec;
     if (!fs::is_regular_file(o.input, ec))
