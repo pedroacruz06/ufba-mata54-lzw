@@ -1,7 +1,7 @@
 # Compressão LZW — MATA54 (UFBA, 2026.2)
 
 ## Equipe
-- Pedro (completar nome; incluir os demais componentes, se houver)
+- Pedro Antônio Cruz
 
 ## Compilação e execução
 Requer g++ 13 (C++17), apenas a biblioteca padrão.
